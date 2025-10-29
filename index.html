@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySensi - FF Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #111827, #000000, #111827);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .sens-bar {
+            transition: width 0.3s ease;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%239CA3AF' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        
+        input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        input[type="range"] {
+            cursor: pointer;
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+            background: #374151;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        input[type="range"].accent-red-500::-webkit-slider-thumb {
+            background: #ef4444;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+            
+            select, input {
+                font-size: 16px;
+            }
+        }
+        
+        select:focus, input:focus {
+            outline: 2px solid #f97316;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="p-3">
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-4 mb-4 shadow-2xl">
+            <div class="flex items-center gap-2 mb-3">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <div>
+                    <h1 class="text-xl font-bold text-white">Free Fire Headshot Calculator</h1>
+                    <p class="text-white/90 text-xs">Samsung Galaxy A05 • Budget King Settings</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <div class="bg-white/20 rounded p-2 backdrop-blur">
+                    <p class="text-xs text-white/80">Screen</p>
+                    <p class="text-sm font-bold text-white">6.7"</p>
+                </div>
+                <div class="bg-white/20 rounded p-2 backdrop-blur">
+                    <p class="text-xs text-white/80">Touch</p>
+                    <p class="text-sm font-bold text-white">120Hz</p>
+                </div>
+                <div class="bg-white/20 rounded p-2 backdrop-blur">
+                    <p class="text-xs text-white/80">Display</p>
+                    <p class="text-sm font-bold text-white">60Hz</p>
+                </div>
+                <div class="bg-white/20 rounded p-2 backdrop-blur">
+                    <p class="text-xs text-white/80">Default DPI</p>
+                    <p class="text-sm font-bold text-yellow-300">280</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Samsung Info Banner -->
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-700 border border-blue-400/30 rounded-lg p-3 mb-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+                </svg>
+                <div class="flex-1">
+                    <p class="text-white font-medium text-sm">Samsung One UI Optimized • MediaTek Helio G85</p>
+                    <p class="text-white/80 text-xs">Settings adjusted for Samsung's Android skin and budget processor</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-4">
+            
+            <!-- Settings Panel -->
+            <div class="md:col-span-2 space-y-3">
+                
+                <!-- Core Settings -->
+                <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                    <h3 class="text-white font-bold mb-3 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6m6-12l-5.2 3m-1.6 4L6 17m12 0l-5.2-3m-1.6-4L6 7"></path>
+                        </svg>
+                        Main Settings
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">Game Mode</label>
+                            <select id="mode" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="custom-room">🎯 Custom Room</option>
+                                <option value="clash-squad">⚔️ Clash Squad</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">Your Play Style</label>
+                            <select id="playStyle" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="aggressive" selected>🔥 Aggressive Rusher</option>
+                                <option value="balanced">⚖️ Balanced Player</option>
+                                <option value="sniper">🎯 Sniper Main</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">How You Play</label>
+                            <select id="fingerLayout" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="2" selected>👍 Two Fingers</option>
+                                <option value="3">✌️ Three Finger Claw</option>
+                                <option value="4">🤘 Four Finger Claw</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">Aim Speed</label>
+                            <select id="dragSpeed" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="slow">🐢 Slow & Steady</option>
+                                <option value="medium" selected>⚡ Medium Speed</option>
+                                <option value="fast">🚀 Fast Flicks</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                    <h3 class="text-white font-bold mb-3 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                        Extra Tweaks
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <!-- DPI Adjustment -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-gray-300 text-xs font-medium">DPI Adjustment</label>
+                                <input type="checkbox" id="useDPI" class="w-4 h-4 accent-orange-500 cursor-pointer">
+                            </div>
+                            <div id="dpiControls" class="bg-gray-900 p-2 rounded hidden">
+                                <div class="flex justify-between mb-1 text-xs">
+                                    <span class="text-gray-400">DPI: <span id="dpiValue">280</span></span>
+                                    <span class="text-orange-400" id="dpiStatus">Default</span>
+                                </div>
+                                <input type="range" id="customDPI" min="280" max="770" value="280" class="w-full accent-orange-500">
+                                <p class="text-xs text-gray-500 mt-1" id="dpiRecommendation">💡 Recommended: 500 DPI for 4GB RAM</p>
+                            </div>
+                        </div>
+
+                        <!-- Drag Shoot -->
+                        <div class="flex items-center justify-between">
+                            <label class="text-gray-300 text-xs font-medium">Drag & Shoot</label>
+                            <input type="checkbox" id="dragShoot" checked class="w-4 h-4 accent-green-500 cursor-pointer">
+                        </div>
+
+                        <!-- Aim Assist -->
+                        <div class="flex items-center justify-between">
+                            <label class="text-gray-300 text-xs font-medium">Aim Assist</label>
+                            <input type="checkbox" id="aimAssist" checked class="w-4 h-4 accent-blue-500 cursor-pointer">
+                        </div>
+
+                        <!-- Fire Button Size -->
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">
+                                Fire Button: <span id="fireButtonValue">55</span>%
+                            </label>
+                            <input type="range" id="fireButton" min="40" max="70" value="55" class="w-full accent-red-500">
+                            <p id="fireButtonStatus" class="text-xs text-gray-500 mt-1">✅ good size</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="bg-gradient-to-br from-blue-700 to-indigo-800 rounded-xl p-3 text-white">
+                    <h4 class="font-bold mb-2 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                        Quick Tips
+                    </h4>
+                    <ul class="text-xs space-y-1">
+                        <li>• General 160-180 best for 4GB RAM</li>
+                        <li>• DPI 500 recommended for Samsung A05</li>
+                        <li>• Fire button 50-60% for accuracy</li>
+                        <li>• Practice in training mode daily</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="md:col-span-3">
+                <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                    <h3 class="text-white font-bold mb-1 flex items-center gap-2 text-sm">
+                        <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="22" y1="12" x2="18" y2="12"></line>
+                            <line x1="6" y1="12" x2="2" y2="12"></line>
+                            <line x1="12" y1="6" x2="12" y2="2"></line>
+                            <line x1="12" y1="22" x2="12" y2="18"></line>
+                        </svg>
+                        Your Custom Settings
+                    </h3>
+                    <p class="text-gray-400 text-xs mb-3" id="settingsSummary">Custom Room • aggressive • 2-Finger</p>
+
+                    <!-- Sensitivity Bars -->
+                    <div class="space-y-2" id="sensitivities"></div>
+
+                    <!-- Calculation Breakdown -->
+                    <div class="mt-3 p-3 bg-gray-900 rounded border border-gray-700">
+                        <h4 class="text-white text-xs font-bold mb-2">How We Calculate:</h4>
+                        <div class="text-xs text-gray-400 space-y-1" id="calculations"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-4 bg-gray-800/50 border border-gray-700 rounded p-3">
+            <p class="text-gray-300 text-xs text-center">
+                Made for Samsung Galaxy A05 • Updated for 2025 meta 📱
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const device = {
+            name: "Samsung Galaxy A05",
+            defaultDPI: 280,
+        };
+
+        // Real pro settings - General 160-180, Red Dot 195, etc
+        const baseProfiles = {
+            'custom-room': {
+                aggressive: { general: 170, red: 195, x2: 150, x4: 160, sniper: 135, free: 200 },
+                balanced: { general: 165, red: 185, x2: 145, x4: 150, sniper: 125, free: 190 },
+                sniper: { general: 155, red: 175, x2: 135, x4: 140, sniper: 115, free: 180 }
+            },
+            'clash-squad': {
+                aggressive: { general: 180, red: 200, x2: 160, x4: 170, sniper: 145, free: 200 },
+                balanced: { general: 175, red: 195, x2: 155, x4: 165, sniper: 135, free: 195 },
+                sniper: { general: 165, red: 185, x2: 145, x4: 155, sniper: 125, free: 185 }
+            }
+        };
+
+        const dragMultipliers = { slow: 0.95, medium: 1.0, fast: 1.05 };
+        const fingerMultipliers = { '2': 0.98, '3': 1.0, '4': 1.02 };
+
+        const sensLabels = [
+            { key: 'general', label: 'General Sensitivity', color: 'red' },
+            { key: 'red', label: 'Red Dot Sight', color: 'orange' },
+            { key: 'x2', label: '2x Scope', color: 'yellow' },
+            { key: 'x4', label: '4x Scope', color: 'green' },
+            { key: 'sniper', label: 'Sniper Scope (AWM)', color: 'purple' },
+            { key: 'free', label: 'Free Look', color: 'pink' }
+        ];
+
+        function calculate() {
+            const mode = document.getElementById('mode').value;
+            const playStyle = document.getElementById('playStyle').value;
+            const fingerLayout = document.getElementById('fingerLayout').value;
+            const dragSpeed = document.getElementById('dragSpeed').value;
+            const useDPI = document.getElementById('useDPI').checked;
+            const customDPI = parseInt(document.getElementById('customDPI').value);
+            const dragShoot = document.getElementById('dragShoot').checked;
+            const aimAssist = document.getElementById('aimAssist').checked;
+            const fireButton = parseInt(document.getElementById('fireButton').value);
+
+            const effectiveDPI = useDPI ? customDPI : device.defaultDPI;
+            const dpiMultiplier = Math.pow(effectiveDPI / device.defaultDPI, 0.35);
+            
+            const dragShootBonus = dragShoot ? 1.02 : 0.98;
+            const aimAssistBonus = aimAssist ? 1.01 : 0.99;
+
+            const base = baseProfiles[mode][playStyle];
+            const dragMult = dragMultipliers[dragSpeed];
+            const fingerMult = fingerMultipliers[fingerLayout];
+            
+            const finalMult = dragMult * fingerMult * dpiMultiplier * dragShootBonus * aimAssistBonus;
+
+            const sens = {};
+            sensLabels.forEach(s => {
+                const calculated = Math.round(base[s.key] * finalMult);
+                sens[s.key] = Math.min(200, Math.max(100, calculated));
+            });
+
+            const modeName = mode === 'custom-room' ? 'Custom Room' : 'Clash Squad';
+            const dpiText = useDPI ? ` (DPI: ${customDPI})` : '';
+            document.getElementById('settingsSummary').innerHTML = 
+                `${modeName} • ${playStyle} • ${fingerLayout}-Finger<span class="text-orange-400">${dpiText}</span>`;
+
+            const sensHTML = sensLabels.map(s => `
+                <div class="mb-3">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-white text-sm font-medium">${s.label}</span>
+                        <span class="text-2xl font-bold text-yellow-400">${sens[s.key]}</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="sens-bar h-2 rounded-full bg-${s.color}-500" style="width: ${(sens[s.key] / 200) * 100}%"></div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('sensitivities').innerHTML = sensHTML;
+
+            let calcHTML = `
+                <p>• base: ${mode} / ${playStyle}</p>
+                <p>• fingers: ${fingerLayout} (${fingerLayout === '2' ? '-2%' : fingerLayout === '3' ? '±0%' : '+2%'})</p>
+                <p>• speed: ${dragSpeed} (${dragSpeed === 'slow' ? '-5%' : dragSpeed === 'medium' ? '±0%' : '+5%'})</p>
+            `;
+            if (useDPI) {
+                const dpiBoost = ((dpiMultiplier - 1) * 100).toFixed(1);
+                calcHTML += `<p class="text-orange-400">• DPI ${customDPI}: ${dpiBoost > 0 ? '+' : ''}${dpiBoost}%</p>`;
+            }
+            if (dragShoot) calcHTML += `<p class="text-green-400">• drag shoot: +2%</p>`;
+            if (aimAssist) calcHTML += `<p class="text-blue-400">• aim assist: +1%</p>`;
+            
+            const totalAdjust = ((finalMult - 1) * 100).toFixed(1);
+            calcHTML += `<p class="text-yellow-400 font-bold mt-2">total: ${totalAdjust > 0 ? '+' : ''}${totalAdjust}%</p>`;
+            document.getElementById('calculations').innerHTML = calcHTML;
+
+            const fireStatus = fireButton >= 50 && fireButton <= 60 ? '✅ good size' : '⚠️ try 50-60%';
+            document.getElementById('fireButtonStatus').textContent = fireStatus;
+        }
+
+        document.getElementById('mode').addEventListener('change', calculate);
+        document.getElementById('playStyle').addEventListener('change', calculate);
+        document.getElementById('fingerLayout').addEventListener('change', calculate);
+        document.getElementById('dragSpeed').addEventListener('change', calculate);
+        
+        document.getElementById('useDPI').addEventListener('change', (e) => {
+            document.getElementById('dpiControls').classList.toggle('hidden', !e.target.checked);
+            calculate();
+        });
+        
+        document.getElementById('customDPI').addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            document.getElementById('dpiValue').textContent = val;
+            
+            if (val === 280) {
+                document.getElementById('dpiStatus').textContent = 'Default';
+                document.getElementById('dpiStatus').className = 'text-gray-400';
+            } else if (val >= 480 && val <= 520) {
+                document.getElementById('dpiStatus').textContent = '⭐ Perfect!';
+                document.getElementById('dpiStatus').className = 'text-green-400';
+            } else if (val > 600) {
+                document.getElementById('dpiStatus').textContent = 'Too High';
+                document.getElementById('dpiStatus').className = 'text-red-400';
+            } else {
+                document.getElementById('dpiStatus').textContent = `+${val - 280}`;
+                document.getElementById('dpiStatus').className = 'text-orange-400';
+            }
+            
+            calculate();
+        });
+        
+        document.getElementById('dragShoot').addEventListener('change', calculate);
+        document.getElementById('aimAssist').addEventListener('change', calculate);
+        
+        document.getElementById('fireButton').addEventListener('input', (e) => {
+            document.getElementById('fireButtonValue').textContent = e.target.value;
+            calculate();
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
